@@ -31,6 +31,10 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
  <section class="card"><h2>14 天 GMV 趋势与异常标记</h2><svg class="chart" id="trend" viewBox="0 0 700 230"></svg><div class="legend"><span><i class="dot" style="background:#4f46e5"></i>GMV</span><span><i class="dot" style="background:#e11d48"></i>异常波动日</span></div></section>
  <section class="card"><h2>渠道成交结构</h2><div id="channels"></div></section>
 </div>
+<div class="grid">
+ <section class="card"><h2>店铺维度贡献</h2><div id="shops"></div></section>
+ <section class="card"><h2>商品维度贡献</h2><div id="products"></div></section>
+</div>
 <section class="card"><h2>异常波动明细与下钻提示</h2><table id="anom"></table></section>
 </div><script>
 const DATA=[["12-15",42800,186,6100,6200,15400,"自然流量"],["12-16",45200,197,6300,6400,16800,"短视频"],["12-17",38900,171,5900,6100,13200,"付费投放"],["12-18",51300,224,7100,7100,20100,"短视频"],["12-19",57600,252,7900,7600,24300,"短视频"],["12-20",49100,214,6800,6900,18600,"自然流量"],["12-21",46500,203,6600,6700,17200,"付费投放"],["12-22",53200,231,7400,7200,21500,"短视频"],["12-23",61800,268,8500,8200,27900,"短视频"],["12-24",72500,315,9800,9400,35600,"短视频"],["12-25",48900,212,6900,7100,17900,"自然流量"],["12-26",44100,192,6400,6600,15600,"付费投放"],["12-27",58700,256,8100,7900,24100,"短视频"],["12-28",64300,279,8900,8400,27400,"短视频"]];
@@ -45,5 +49,9 @@ DATA.forEach((r,i)=>{const bad=anomalies.find(a=>a.date===r[0]);svg+=`<circle cx
 document.getElementById('trend').innerHTML=svg;
 const ch={};DATA.forEach(r=>ch[r[6]]=(ch[r[6]]||0)+r[1]);
 document.getElementById('channels').innerHTML=Object.entries(ch).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span>${k}</span><b>¥${v.toLocaleString()} (${(v/gmv*100).toFixed(1)}%)</b></div><div class="bar"><i style="width:${(v/gmv*100).toFixed(1)}%"></i></div></div>`).join('');
+const SHOPS=[["旗舰店A",326000,1420,7.24],["专营店B",248000,1080,7.34],["直播间C",160900,700,7.00]];
+const PRODUCTS=[["干锅酱 220g",289000,1260,7.8],["组合装礼盒",214000,820,6.9],["试吃装 3 件套",231900,1120,8.2]];
+document.getElementById('shops').innerHTML=SHOPS.map(r=>`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span>${r[0]}</span><b>¥${r[1].toLocaleString()} · ${r[2]} 单</b></div><div class="bar"><i style="width:${(r[1]/735000*100).toFixed(1)}%"></i></div></div>`).join('');
+document.getElementById('products').innerHTML=PRODUCTS.map(r=>`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span>${r[0]}</span><b>¥${r[1].toLocaleString()} · ROI ${r[3]}</b></div><div class="bar"><i style="width:${(r[1]/289000*100).toFixed(1)}%"></i></div></div>`).join('');
 document.getElementById('anom').innerHTML='<tr><th>日期</th><th class="num">当日 GMV</th><th class="num">前 7 日基线</th><th class="num">偏离</th><th>下钻提示</th></tr>'+(anomalies.length?anomalies.map(a=>`<tr><td>${a.date}</td><td class="num">¥${a.gmv.toLocaleString()}</td><td class="num">¥${a.base.toLocaleString()}</td><td class="num"><span class="tag ${a.dev>0?'up':'down'}">${a.dev>0?'+':''}${a.dev.toFixed(1)}%</span></td><td>按渠道 / 商品 / 内容来源下钻定位</td></tr>`).join(''):'<tr><td colspan="5">无异常波动</td></tr>');
 </script></body></html>
