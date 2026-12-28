@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电商经营数据可视化展示系统</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--line:#e5e9f0;--ink:#1e293b;--muted:#64748b;--brand:#4f46e5;--up:#e11d48;--down:#059669}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px "Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:28px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{font-size:21px;margin:0}h2{font-size:15px;margin:0 0 14px}
+.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.pill{background:#eef2ff;color:var(--brand);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.03)}
+.k .l{font-size:12px;color:var(--muted)}.k .v{font-size:24px;font-weight:700;margin-top:8px;letter-spacing:-.5px}.k .m{font-size:11px;color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:16px}
+.chart{width:100%;height:230px;display:block}
+.legend{display:flex;gap:16px;font-size:11px;color:var(--muted);margin-top:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-weight:500;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid #f1f5f9}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600}
+.tag.up{background:#ffe4e6;color:var(--up)}.tag.down{background:#d1fae5;color:var(--down)}
+.bar{height:8px;background:#eef2ff;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><div><h1>电商经营数据可视化展示系统</h1><div class="sub">KPI 总览 · 趋势对比 · 结构拆解 · 异常波动下钻（演示数据 12-15 ~ 12-28）</div></div><span class="pill">口径统一 · 可追溯</span></header>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+ <section class="card"><h2>14 天 GMV 趋势与异常标记</h2><svg class="chart" id="trend" viewBox="0 0 700 230"></svg><div class="legend"><span><i class="dot" style="background:#4f46e5"></i>GMV</span><span><i class="dot" style="background:#e11d48"></i>异常波动日</span></div></section>
+ <section class="card"><h2>渠道成交结构</h2><div id="channels"></div></section>
+</div>
+<section class="card"><h2>异常波动明细与下钻提示</h2><table id="anom"></table></section>
+</div><script>
+const DATA=[["12-15",42800,186,6100,6200,15400,"自然流量"],["12-16",45200,197,6300,6400,16800,"短视频"],["12-17",38900,171,5900,6100,13200,"付费投放"],["12-18",51300,224,7100,7100,20100,"短视频"],["12-19",57600,252,7900,7600,24300,"短视频"],["12-20",49100,214,6800,6900,18600,"自然流量"],["12-21",46500,203,6600,6700,17200,"付费投放"],["12-22",53200,231,7400,7200,21500,"短视频"],["12-23",61800,268,8500,8200,27900,"短视频"],["12-24",72500,315,9800,9400,35600,"短视频"],["12-25",48900,212,6900,7100,17900,"自然流量"],["12-26",44100,192,6400,6600,15600,"付费投放"],["12-27",58700,256,8100,7900,24100,"短视频"],["12-28",64300,279,8900,8400,27400,"短视频"]];
+const sum=k=>DATA.reduce((a,r)=>a+r[k],0), gmv=sum(1), orders=sum(2), visitors=sum(3), cost=sum(4), content=sum(5);
+const kpis=[["累计 GMV","¥"+gmv.toLocaleString(),"14 天合计"],["订单量",orders.toLocaleString(),"客单价 ¥"+(gmv/orders).toFixed(1)],["转化率",(orders/visitors*100).toFixed(2)+"%","访客 "+visitors.toLocaleString()],["推广消耗","¥"+cost.toLocaleString(),"ROI "+(gmv/cost).toFixed(2)],["内容带动成交",(content/gmv*100).toFixed(1)+"%","¥"+content.toLocaleString()]];
+document.getElementById('kpis').innerHTML=kpis.map(([l,v,m])=>`<div class="card k"><div class="l">${l}</div><div class="v">${v}</div><div class="m">${m}</div></div>`).join('');
+const anomalies=[];DATA.forEach((r,i)=>{const b=DATA.slice(Math.max(0,i-7),i);if(b.length<3)return;const avg=b.reduce((a,x)=>a+x[1],0)/b.length,d=(r[1]-avg)/avg;if(Math.abs(d)>=.25)anomalies.push({date:r[0],gmv:r[1],base:Math.round(avg),dev:d*100})});
+const W=700,H=230,pad={l:46,r:12,t:18,b:28},max=80000,x=i=>pad.l+i*((W-pad.l-pad.r)/(DATA.length-1)),y=v=>H-pad.b-(v/max)*(H-pad.t-pad.b);
+let svg='';[0,20000,40000,60000,80000].forEach(v=>{svg+=`<line x1="${pad.l}" y1="${y(v)}" x2="${W-pad.r}" y2="${y(v)}" stroke="#eef2f7"/><text x="4" y="${y(v)+4}" font-size="10" fill="#94a3b8">${v/1000}k</text>`});
+svg+=`<polyline fill="none" stroke="#4f46e5" stroke-width="2.5" points="${DATA.map((r,i)=>x(i)+','+y(r[1])).join(' ')}"/>`;
+DATA.forEach((r,i)=>{const bad=anomalies.find(a=>a.date===r[0]);svg+=`<circle cx="${x(i)}" cy="${y(r[1])}" r="${bad?5:3}" fill="${bad?'#e11d48':'#4f46e5'}"/><text x="${x(i)}" y="${H-7}" font-size="9" text-anchor="middle" fill="#94a3b8">${r[0].slice(3)}</text>`});
+document.getElementById('trend').innerHTML=svg;
+const ch={};DATA.forEach(r=>ch[r[6]]=(ch[r[6]]||0)+r[1]);
+document.getElementById('channels').innerHTML=Object.entries(ch).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span>${k}</span><b>¥${v.toLocaleString()} (${(v/gmv*100).toFixed(1)}%)</b></div><div class="bar"><i style="width:${(v/gmv*100).toFixed(1)}%"></i></div></div>`).join('');
+document.getElementById('anom').innerHTML='<tr><th>日期</th><th class="num">当日 GMV</th><th class="num">前 7 日基线</th><th class="num">偏离</th><th>下钻提示</th></tr>'+(anomalies.length?anomalies.map(a=>`<tr><td>${a.date}</td><td class="num">¥${a.gmv.toLocaleString()}</td><td class="num">¥${a.base.toLocaleString()}</td><td class="num"><span class="tag ${a.dev>0?'up':'down'}">${a.dev>0?'+':''}${a.dev.toFixed(1)}%</span></td><td>按渠道 / 商品 / 内容来源下钻定位</td></tr>`).join(''):'<tr><td colspan="5">无异常波动</td></tr>');
+</script></body></html>
