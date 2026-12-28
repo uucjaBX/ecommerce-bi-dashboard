@@ -6,3 +6,6 @@ __pycache__/
 *.log
 dist/
 build/
+
+# 运行产物
+经营简报.md
