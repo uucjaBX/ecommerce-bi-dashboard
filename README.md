@@ -1,6 +1,8 @@
 # 电商经营数据可视化展示系统
 
-面向电商店铺经营复盘与管理层决策需求，整合销售、流量、推广消耗与内容带动成交等多源经营数据，搭建可视化展示系统，按店铺、商品、渠道与时间维度组织 KPI 总览、趋势对比与结构拆解，统一指标口径并支持异常波动下钻定位，输出经营简报与复盘材料。
+> 面向电商店铺经营复盘与管理层决策需求
+
+整合销售、流量、推广消耗与内容带动成交等多源经营数据，搭建可视化展示系统，按店铺、商品、渠道与时间维度组织 KPI 总览、趋势对比与结构拆解，统一指标口径并支持异常波动下钻定位，输出经营简报、异常提醒与复盘材料，确保数据可用、可比、可追溯。
 
 ## 指标体系与口径
 
@@ -14,37 +16,35 @@
 | ROI | GMV / 推广消耗 |
 | 内容带动成交 | 归因至短视频 / 直播的订单金额 |
 
-所有指标在 `config` 或 `src/metrics.py` 中集中定义，保证看板、简报与复盘材料口径一致、可用、可比、可追溯。
+所有指标在 `src/metrics.py` 集中定义，保证看板、简报与复盘材料口径一致。
 
-## 可视化看板
+## 可视化看板与经营简报
 
-`web/index.html` 为零依赖单文件看板，直接双击打开即可查看 KPI 总览、14 天趋势、渠道结构与异常波动明细：
-
-```bash
-open web/index.html      # macOS
-start web\index.html    # Windows
-```
-
-## 指标计算与异常检测
-
-`src/metrics.py` 提供纯标准库的口径计算与同比/环比异常识别：
+- `web/index.html`：零依赖单文件看板，含 KPI 总览、14 天趋势与异常标记、渠道结构、店铺与商品维度拆解、异常波动明细及下钻提示。
+- `src/briefing.py`：按统一口径生成经营简报 Markdown，含核心指标、异常波动提醒与下钻建议。
+- `src/quality_check.py`：校验字段完整性、日期连续性与非负约束，保障数据可追溯。
 
 ```bash
+open web/index.html                              # 双击打开看板
 python src/metrics.py --input data/sample_metrics.json
+python src/briefing.py                           # 生成经营简报
+python src/quality_check.py                      # 数据口径校验
 ```
-
-异常规则：当日 GMV 相对前 7 日均值偏离超过阈值（默认 ±25%）时标记并给出下钻提示（渠道 / 商品 / 内容）。
 
 ## 目录结构
 
 ```
 .
 ├── data/
-│   └── sample_metrics.json  # 脱敏 14 天经营样例数据
+│   ├── sample_metrics.json   # 脱敏 14 天经营样例
+│   ├── sample_shops.json     # 店铺维度样例
+│   └── sample_products.json  # 商品维度样例
 ├── src/
-│   └── metrics.py           # 指标口径计算与异常波动检测
+│   ├── metrics.py            # 指标口径计算与异常波动检测
+│   ├── briefing.py           # 经营简报与异常提醒输出
+│   └── quality_check.py      # 指标口径与数据质量校验
 ├── web/
-│   └── index.html           # 零依赖单文件可视化看板
+│   └── index.html            # 零依赖单文件可视化看板
 └── README.md
 ```
 
