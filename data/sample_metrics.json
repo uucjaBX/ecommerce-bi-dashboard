@@ -1,0 +1,16 @@
+[
+  {"date": "12-15", "gmv": 42800, "orders": 186, "visitors": 6100, "ad_cost": 6200, "content_gmv": 15400, "channel": "自然流量"},
+  {"date": "12-16", "gmv": 45200, "orders": 197, "visitors": 6300, "ad_cost": 6400, "content_gmv": 16800, "channel": "短视频"},
+  {"date": "12-17", "gmv": 38900, "orders": 171, "visitors": 5900, "ad_cost": 6100, "content_gmv": 13200, "channel": "付费投放"},
+  {"date": "12-18", "gmv": 51300, "orders": 224, "visitors": 7100, "ad_cost": 7100, "content_gmv": 20100, "channel": "短视频"},
+  {"date": "12-19", "gmv": 57600, "orders": 252, "visitors": 7900, "ad_cost": 7600, "content_gmv": 24300, "channel": "短视频"},
+  {"date": "12-20", "gmv": 49100, "orders": 214, "visitors": 6800, "ad_cost": 6900, "content_gmv": 18600, "channel": "自然流量"},
+  {"date": "12-21", "gmv": 46500, "orders": 203, "visitors": 6600, "ad_cost": 6700, "content_gmv": 17200, "channel": "付费投放"},
+  {"date": "12-22", "gmv": 53200, "orders": 231, "visitors": 7400, "ad_cost": 7200, "content_gmv": 21500, "channel": "短视频"},
+  {"date": "12-23", "gmv": 61800, "orders": 268, "visitors": 8500, "ad_cost": 8200, "content_gmv": 27900, "channel": "短视频"},
+  {"date": "12-24", "gmv": 72500, "orders": 315, "visitors": 9800, "ad_cost": 9400, "content_gmv": 35600, "channel": "短视频"},
+  {"date": "12-25", "gmv": 48900, "orders": 212, "visitors": 6900, "ad_cost": 7100, "content_gmv": 17900, "channel": "自然流量"},
+  {"date": "12-26", "gmv": 44100, "orders": 192, "visitors": 6400, "ad_cost": 6600, "content_gmv": 15600, "channel": "付费投放"},
+  {"date": "12-27", "gmv": 58700, "orders": 256, "visitors": 8100, "ad_cost": 7900, "content_gmv": 24100, "channel": "短视频"},
+  {"date": "12-28", "gmv": 64300, "orders": 279, "visitors": 8900, "ad_cost": 8400, "content_gmv": 27400, "channel": "短视频"}
+]
