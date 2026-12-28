@@ -1,0 +1,5 @@
+[
+  {"shop": "旗舰店A", "gmv": 326000, "orders": 1420, "ad_cost": 45000, "content_gmv": 141000},
+  {"shop": "专营店B", "gmv": 248000, "orders": 1080, "ad_cost": 33800, "content_gmv": 91000},
+  {"shop": "直播间C", "gmv": 160900, "orders": 700, "ad_cost": 23000, "content_gmv": 63900}
+]
